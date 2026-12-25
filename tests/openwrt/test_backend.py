@@ -607,3 +607,11 @@ config wifi-iface 'wifi_wlan0'
                 ),
                 expected,
             )
+
+
+    def test_invalid_dns_server_rejected(self):
+        b = OpenWrt({"dns_servers": ["hello world"]})
+        with self.assertRaises(ValidationError):
+            b.validate()
+        for valid in (["8.8.8.8"], ["2001:4860:4860::8888"], ["dns.google"]):
+            OpenWrt({"dns_servers": valid}).validate()
