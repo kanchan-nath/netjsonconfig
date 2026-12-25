@@ -1134,7 +1134,15 @@ schema = {
             "uniqueItems": True,
             "additionalItems": True,
             "propertyOrder": 4,
-            "items": {"title": "DNS Server", "type": "string"},
+            "items": {
+                "title": "DNS Server",
+                "type": "string",
+                "anyOf": [
+                    {"format": "ipv4"},
+                    {"format": "ipv6"},
+                    {"format": "hostname"},
+                ],
+            },
         },
         "dns_search": {
             "title": "DNS Search Domains",
