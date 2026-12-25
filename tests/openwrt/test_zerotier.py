@@ -156,3 +156,26 @@ config network
         }
         o = OpenWrt(native=native)
         self.assertEqual(o.config, expected)
+
+
+    def test_parse_rendered_zerotier_no_duplicate_networks(self):
+        config = {
+            "zerotier": [
+                {
+                    "name": "ow_zt",
+                    "networks": [
+                        {
+                            "id": "9536600adf654321",
+                            "ifname": "owzt654321",
+                        }
+                    ],
+                }
+            ]
+        }
+        rendered = OpenWrt(config).render()
+        parsed = OpenWrt(native=rendered)
+        parsed.validate()
+        self.assertEqual(
+            parsed.config["zerotier"][0]["networks"],
+            [{"id": "9536600adf654321", "ifname": "owzt654321"}],
+        )
