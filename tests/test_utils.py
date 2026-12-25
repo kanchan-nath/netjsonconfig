@@ -190,3 +190,22 @@ class TestUtils(unittest.TestCase):
             ],
             "Entries without a type-specific identifier must retain their default key.",
         )
+
+
+    def test_evaluate_vars_backslashes(self):
+        self.assertEqual(
+            evaluate_vars("key={{ k }}", {"k": r"C:\new"}),
+            r"key=C:\new",
+        )
+        self.assertEqual(
+            evaluate_vars("key={{ k }}", {"k": r"ab\1c"}),
+            r"key=ab\1c",
+        )
+        self.assertEqual(
+            evaluate_vars("key={{ k }}", {"k": r"x\dy"}),
+            r"key=x\dy",
+        )
+        self.assertEqual(
+            evaluate_vars("a={{ a }} b={{ b }}", {"a": r"C:\new", "b": r"x\dy"}),
+            r"a=C:\new b=x\dy",
+        )
