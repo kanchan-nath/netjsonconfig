@@ -56,7 +56,13 @@ class ZeroTier(OpenWrtConverter, BaseZeroTier):
             # Handles ZeroTier > 1.14 configuration where
             # networks are defined in individual blocks.
             network = self.__netjson_network(block)
-            result["zerotier"][0]["networks"].append(network)
+            networks = result["zerotier"][0]["networks"]
+            for idx, existing in enumerate(networks):
+                if existing.get("id") == network.get("id"):
+                    networks[idx] = network
+                    break
+            else:
+                networks.append(network)
         return result
 
     def __netjson_vpn(self, vpn):
